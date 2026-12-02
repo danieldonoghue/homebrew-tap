@@ -1,0 +1,33 @@
+# Checks each formula for each pull request and each push to main. A formula runs code on the Mac of
+# each user, so no workflow here has write access or secrets. Each action is pinned to a commit.
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formulas:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use this checkout as the tap
+        run: brew tap danieldonoghue/tap "$GITHUB_WORKSPACE"
+      - name: Style
+        run: brew style danieldonoghue/tap
+      - name: Audit, install from source and test each formula
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          for f in Formula/*.rb; do
+            name=danieldonoghue/tap/$(basename "$f" .rb)
+            brew audit --strict --online --formula "$name"
+            brew install --build-from-source "$name"
+            brew test "$name"
+          done
