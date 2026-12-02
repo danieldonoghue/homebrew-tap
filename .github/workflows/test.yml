@@ -19,6 +19,9 @@ jobs:
           persist-credentials: false
       - name: Use this checkout as the tap
         run: brew tap danieldonoghue/tap "$GITHUB_WORKSPACE"
+      # Homebrew does not load formulas from a tap that is not trusted. This tap is this checkout.
+      - name: Trust this tap
+        run: brew trust --tap danieldonoghue/tap
       - name: Style
         run: brew style danieldonoghue/tap
       - name: Audit, install from source and test each formula
