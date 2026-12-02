@@ -4,6 +4,13 @@ Homebrew formulas of Daniel Donoghue.
 
 ## Install
 
+Homebrew loads a formula from a tap that is not official only if you trust it. Trust each formula
+that you use, then install it:
+
+```bash
+brew trust --formula danieldonoghue/tap/container-compose
+```
+
 ```bash
 brew install danieldonoghue/tap/container-compose
 ```
@@ -12,7 +19,8 @@ brew install danieldonoghue/tap/container-compose
 |---|---|
 | [`container-compose`](Formula/container-compose.rb) | Starts local development stacks from a Compose file on the Apple `container` runtime ([project](https://github.com/danieldonoghue/container-compose)) |
 
-The formulas build from source on your Mac. Homebrew installs Go for the build.
+The formulas build from source on your Mac. Homebrew installs Go for the build. Homebrew shows the
+warning `building from source is not supported!`, because the formulas have no bottles.
 
 ### `container-compose` as a plugin of `container`
 
