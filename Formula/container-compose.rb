@@ -1,39 +1,27 @@
 class ContainerCompose < Formula
   desc "Start local development stacks from a Compose file on Apple container"
   homepage "https://github.com/danieldonoghue/container-compose"
-  url "https://github.com/danieldonoghue/container-compose/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "93e156c905ac0352289ee4c465237f7c5349c4959157bc8c85416f951697f931"
+  url "https://github.com/danieldonoghue/container-compose/releases/download/v0.2.1/container-compose"
+  version "0.2.1"
+  sha256 "9edc6a34520757f3fae29e41fd2d0710228579d1ffc0892884e8dd85a75ad4b8"
   license "MIT"
-  head "https://github.com/danieldonoghue/container-compose.git", branch: "master"
 
-  depends_on "go" => :build
   depends_on arch: :arm64
   depends_on :macos
 
-  # The commit of the tag, for `container-compose version`. The source archive has no git data.
-  TAG_COMMIT = "a1ec414".freeze
-
   def install
-    ENV["CGO_ENABLED"] = "0"
-    commit = build.head? ? Utils.git_short_head : TAG_COMMIT
-    ldflags = %W[
-      -X github.com/danieldonoghue/container-compose/internal/version.Version=v#{version}
-      -X github.com/danieldonoghue/container-compose/internal/version.Commit=#{commit}
-    ]
-    system "go", "build", *std_go_args(ldflags:), "./cmd/container-compose"
-    pkgshare.install "plugin/config.toml"
+    bin.install "container-compose"
   end
 
   def caveats
     <<~EOS
       To use the tool as `container compose`, register it as a plugin of the
-      `container` CLI. The plugin directory belongs to root, so this needs sudo:
+      `container` CLI. The plugin directory belongs to root, so this needs sudo,
+      and sudo can ask for your password:
 
-        sudo install -d -o root -g wheel -m 0755 /usr/local/libexec/container-plugins/compose/bin
-        sudo install -o root -g wheel -m 0644 #{opt_pkgshare}/config.toml /usr/local/libexec/container-plugins/compose/config.toml
-        sudo install -o root -g wheel -m 0755 #{opt_bin}/container-compose /usr/local/libexec/container-plugins/compose/bin/compose
+        sudo #{opt_bin}/container-compose plugin install
 
-      Do the last command again after each `brew upgrade container-compose`.
+      Do it again after each `brew upgrade container-compose`.
       Without the plugin, use the command `container-compose`.
     EOS
   end
