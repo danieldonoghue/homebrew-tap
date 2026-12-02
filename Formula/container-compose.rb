@@ -20,7 +20,7 @@ class ContainerCompose < Formula
 
         sudo #{opt_bin}/container-compose plugin install
 
-      Do it again after each `brew upgrade container-compose`.
+      Do it again after each `brew upgrade danieldonoghue/tap/container-compose`.
       Without the plugin, use the command `container-compose`.
     EOS
   end

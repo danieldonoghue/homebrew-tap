@@ -21,6 +21,9 @@ brew install danieldonoghue/tap/container-compose
 
 The formulas install the release binaries. Homebrew checks the SHA-256 hash of each download.
 
+Always use the full name, for example `danieldonoghue/tap/container-compose`. The official Homebrew tap
+has a different tool with the name `container-compose`, and a short name can select it.
+
 ### `container-compose` as a plugin of `container`
 
 To use `container compose`, register the plugin after the installation. The plugin directory belongs to
@@ -30,7 +33,7 @@ root, so this step needs `sudo`, and `sudo` can ask for your password:
 sudo "$(brew --prefix)/bin/container-compose" plugin install
 ```
 
-Do it again after each `brew upgrade container-compose`.
+Do it again after each `brew upgrade danieldonoghue/tap/container-compose`.
 
 ## Maintenance (a new release)
 
@@ -45,7 +48,7 @@ Do it again after each `brew upgrade container-compose`.
 3. Test it:
 
    ```bash
-   brew reinstall danieldonoghue/tap/container-compose && brew test container-compose
+   brew reinstall danieldonoghue/tap/container-compose && brew test danieldonoghue/tap/container-compose
    ```
 
    ```bash
