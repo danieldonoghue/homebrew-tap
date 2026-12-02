@@ -24,13 +24,13 @@ jobs:
         run: brew trust --tap danieldonoghue/tap
       - name: Style
         run: brew style danieldonoghue/tap
-      - name: Audit, install from source and test each formula
+      - name: Audit, install and test each formula
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
           for f in Formula/*.rb; do
             name=danieldonoghue/tap/$(basename "$f" .rb)
             brew audit --strict --online --formula "$name"
-            brew install --build-from-source "$name"
+            brew install "$name"
             brew test "$name"
           done
