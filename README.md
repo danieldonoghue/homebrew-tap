@@ -25,7 +25,8 @@ warning `building from source is not supported!`, because the formulas have no b
 ### `container-compose` as a plugin of `container`
 
 To use `container compose`, register the plugin after the installation. The plugin directory belongs to
-root, so this step needs `sudo`. `brew info container-compose` shows the commands. Do the last command
+root, so this step needs `sudo`, and `sudo` can ask for your password. `brew info container-compose`
+shows the commands. Do the last command
 again after each `brew upgrade container-compose`.
 
 ## Maintenance (a new release)
