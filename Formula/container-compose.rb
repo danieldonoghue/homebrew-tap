@@ -2,7 +2,6 @@ class ContainerCompose < Formula
   desc "Start local development stacks from a Compose file on Apple container"
   homepage "https://github.com/danieldonoghue/container-compose"
   url "https://github.com/danieldonoghue/container-compose/releases/download/v0.2.1/container-compose"
-  version "0.2.1"
   sha256 "9edc6a34520757f3fae29e41fd2d0710228579d1ffc0892884e8dd85a75ad4b8"
   license "MIT"
 
