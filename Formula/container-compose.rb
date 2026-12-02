@@ -17,7 +17,6 @@ class ContainerCompose < Formula
     ENV["CGO_ENABLED"] = "0"
     commit = build.head? ? Utils.git_short_head : TAG_COMMIT
     ldflags = %W[
-      -s -w
       -X github.com/danieldonoghue/container-compose/internal/version.Version=v#{version}
       -X github.com/danieldonoghue/container-compose/internal/version.Commit=#{commit}
     ]
