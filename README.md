@@ -19,7 +19,9 @@ brew install danieldonoghue/tap/container-compose
 |---|---|
 | [`container-compose`](Formula/container-compose.rb) | Starts local development stacks from a Compose file on the Apple `container` runtime ([project](https://github.com/danieldonoghue/container-compose)) |
 
-The formulas install the release binaries. Homebrew checks the SHA-256 hash of each download.
+The formulas install the release binaries. `container-compose` installs the binary that is signed with
+the Developer ID of the maintainer and notarized by Apple. Homebrew checks the SHA-256 hash of each
+download.
 
 Always use the full name, for example `danieldonoghue/tap/container-compose`. The official Homebrew tap
 has a different tool with the name `container-compose`, and a short name can select it.
@@ -37,12 +39,13 @@ Do it again after each `brew upgrade danieldonoghue/tap/container-compose`.
 
 ## Maintenance (a new release)
 
-1. Publish the release of the tool. A signed release changes the binary, so do this step after the
-   signature.
-2. In the formula, change `url` and `sha256`. The `SHA256SUMS` file of the release gives the hash:
+1. Publish the release of the tool, after its signature (`make sign-release` in the tool repository).
+2. In the formula, change the version in `url`. The URL names the signed file `container-compose-signed`.
+   Change `sha256` to the line `container-compose-signed` of the `SHA256SUMS-signed` file of the
+   release, not of `SHA256SUMS`:
 
    ```bash
-   curl -fsSL https://github.com/danieldonoghue/container-compose/releases/download/vX.Y.Z/SHA256SUMS
+   curl -fsSL https://github.com/danieldonoghue/container-compose/releases/download/vX.Y.Z/SHA256SUMS-signed
    ```
 
 3. Test it:
